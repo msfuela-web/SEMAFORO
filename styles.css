@@ -1,0 +1,95 @@
+:root {
+  --ciclo: 12s;   /* duración total: verde 5 s + amarillo 2 s + rojo 5 s */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(#0b1d33 0%, #274a6d 70%, #3a3f47 70%);
+  overflow: hidden;
+}
+
+/* ---- Poste ---- */
+.semaforo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caja {
+  width: 120px;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: #1b1b1d;
+  border: 4px solid #0d0d0e;
+  border-radius: 22px;
+  box-shadow: inset 0 0 12px #000, 0 8px 20px rgba(0, 0, 0, .5);
+}
+
+.poste {
+  width: 26px;
+  height: 220px;
+  background: linear-gradient(90deg, #4b4f55, #8a9099 45%, #4b4f55);
+}
+
+.base {
+  width: 90px;
+  height: 16px;
+  background: #2d3036;
+  border-radius: 6px 6px 0 0;
+}
+
+/* ---- Luces ---- */
+.luz {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8 0 8%, transparent 25%), var(--color);
+  filter: brightness(.22);               /* apagada */
+  box-shadow: inset 0 -6px 10px rgba(0, 0, 0, .35);
+}
+
+/* visera sobre cada luz */
+.luz::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  right: -6px;
+  height: 26px;
+  border-radius: 50% 50% 0 0;
+  background: #0d0d0e;
+  clip-path: inset(0 0 55% 0);
+  z-index: -1;
+}
+
+.roja     { --color: #ff2a2a; animation: rojo     var(--ciclo) infinite; }
+.amarilla { --color: #ffc400; animation: amarillo var(--ciclo) infinite; }
+.verde    { --color: #19e05a; animation: verdeluz var(--ciclo) infinite; }
+
+/* Ciclo de 12 s: verde 5 s (0-41%), amarillo 2 s (42-58%), rojo 5 s (58-100%) */
+@keyframes verdeluz {
+  0%, 41%   { filter: brightness(1.1); box-shadow: 0 0 25px 10px var(--color), inset 0 -6px 10px rgba(0,0,0,.2); }
+  42%, 100% { filter: brightness(.22); box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+}
+
+@keyframes amarillo {
+  0%, 41%   { filter: brightness(.22); box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+  42%, 58%  { filter: brightness(1.1); box-shadow: 0 0 25px 10px var(--color), inset 0 -6px 10px rgba(0,0,0,.2); }
+  59%, 100% { filter: brightness(.22); box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+}
+
+@keyframes rojo {
+  0%, 58%   { filter: brightness(.22); box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+  59%, 99%  { filter: brightness(1.1); box-shadow: 0 0 25px 10px var(--color), inset 0 -6px 10px rgba(0,0,0,.2); }
+  100%      { filter: brightness(.22); box-shadow: inset 0 -6px 10px rgba(0,0,0,.35); }
+}
